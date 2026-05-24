@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Plaatjie Transport</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+<h1>Plaatjie Transport Booking</h1>
+
+<input id="name" placeholder="Customer Name">
+
+<input id="pickup" placeholder="Pickup">
+
+<input id="destination" placeholder="Destination">
+
+<input id="phoneNumber"
+       placeholder="Phone Number">
+
+<input id="distance"
+       type="number"
+       placeholder="Distance (km)">
+
+<p id="fare"></p>
+
+<button onclick="calculateFare()">
+Calculate Fare
+</button>
+
+<button onclick="bookTrip()">
+Book Trip
+</button>
+
+<p id="message"></p>
+
+<a href="bookings.html">View Bookings</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="login.html">Login</a>
+<a href="register.html">Register</a>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

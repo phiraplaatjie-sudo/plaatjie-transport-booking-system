@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+<h1>Login</h1>
+
+<input
+id="username"
+placeholder="Username">
+
+<input
+id="password"
+type="password"
+placeholder="Password">
+
+<button onclick="login()">
+Login
+</button>
+
+<p id="message"></p>
+
+</div>
+
+<script>
+
+async function login(){
+
+const user={
+
+username:
+document.getElementById(
+"username").value,
+
+password:
+document.getElementById(
+"password").value
+};
+
+const response =
+await fetch(
+"http://localhost:8080/login",
+{
+method:"POST",
+headers:{
+"Content-Type":
+"application/json"
+},
+body:JSON.stringify(user)
+});
+
+const result =
+await response.text();
+
+if(result==="SUCCESS"){
+
+window.location.href =
+"dashboard.html";
+
+}else{
+
+document.getElementById(
+"message").innerHTML =
+"Invalid Login";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

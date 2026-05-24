@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Register</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+<h1>Register</h1>
+
+<input
+id="username"
+placeholder="Username">
+
+<input
+id="password"
+type="password"
+placeholder="Password">
+
+<select id="role">
+<option value="CUSTOMER">
+Customer
+</option>
+
+<option value="ADMIN">
+Admin
+</option>
+</select>
+
+<button onclick="registerUser()">
+Register
+</button>
+
+<p id="message"></p>
+
+</div>
+
+<script>
+
+async function registerUser(){
+
+const user={
+
+username:
+document.getElementById(
+"username").value,
+
+password:
+document.getElementById(
+"password").value,
+
+role:
+document.getElementById(
+"role").value
+};
+
+const response =
+await fetch(
+"http://localhost:8080/register",
+{
+method:"POST",
+headers:{
+"Content-Type":
+"application/json"
+},
+body:JSON.stringify(user)
+});
+
+if(response.ok){
+
+document.getElementById(
+"message").innerHTML =
+"Registration Successful";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

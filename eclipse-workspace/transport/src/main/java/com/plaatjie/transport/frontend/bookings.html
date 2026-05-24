@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Bookings</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+<h1>All Bookings</h1>
+
+<input
+id="searchName"
+placeholder="Search Customer">
+
+<button onclick="searchBookings()">
+Search
+</button>
+
+<table>
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Pickup</th>
+<th>Destination</th>
+<th>Fare</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody id="bookingTable"></tbody>
+
+</table>
+
+</div>
+
+<script>
+
+function loadBookings(){
+
+fetch("http://localhost:8080/bookings")
+.then(r=>r.json())
+.then(data=>{
+
+let table =
+document.getElementById("bookingTable");
+
+table.innerHTML="";
+
+data.forEach(booking=>{
+
+table.innerHTML += `
+<tr>
+<td>${booking.id}</td>
+<td>${booking.name}</td>
+<td>${booking.pickup}</td>
+<td>${booking.destination}</td>
+<td>R${booking.fare}</td>
+<td>${booking.status}</td>
+</tr>
+`;
+
+});
+
+});
+}
+
+function searchBookings(){
+
+let name =
+document.getElementById(
+"searchName").value;
+
+fetch(
+"http://localhost:8080/bookings/search?name="
++ name)
+.then(r=>r.json())
+.then(data=>{
+
+let table =
+document.getElementById("bookingTable");
+
+table.innerHTML="";
+
+data.forEach(booking=>{
+
+table.innerHTML += `
+<tr>
+<td>${booking.id}</td>
+<td>${booking.name}</td>
+<td>${booking.pickup}</td>
+<td>${booking.destination}</td>
+<td>R${booking.fare}</td>
+<td>${booking.status}</td>
+</tr>
+`;
+
+});
+
+});
+}
+
+loadBookings();
+
+</script>
+
+</body>
+</html>
